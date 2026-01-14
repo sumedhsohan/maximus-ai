@@ -1,0 +1,655 @@
+/* ===============================
+   RESET & BASE
+================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #08141f, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #d9f7ff;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   MAIN CONTAINER (RESPONSIVE)
+================================= */
+.container {
+  width: min(420px, 94vw);
+  height: min(720px, 94vh);
+  background: rgba(5, 12, 20, 0.72);
+  border: 1px solid rgba(0, 247, 255, 0.18);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 50px rgba(0, 247, 255, 0.25);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===============================
+   TITLE
+================================= */
+.title {
+  text-align: center;
+  font-size: clamp(20px, 5vw, 26px);
+  letter-spacing: 4px;
+  color: #e6fbff;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 11px;
+  opacity: 0.65;
+  margin-bottom: 10px;
+}
+
+/* ===============================
+   JARVIS ORB (RESPONSIVE)
+================================= */
+.orb {
+  width: clamp(200px, 60vw, 260px);
+  height: clamp(200px, 60vw, 260px);
+  margin: 18px auto;
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #00f7ff 0%, #003344 55%, #000 100%);
+  box-shadow:
+    0 0 25px rgba(0, 247, 255, 0.8),
+    0 0 70px rgba(0, 247, 255, 0.6),
+    inset 0 0 30px rgba(0, 247, 255, 0.8);
+  overflow: hidden;
+  animation: orbPulse 3.5s ease-in-out infinite;
+}
+
+/* inner glow */
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.35), transparent 70%);
+  animation: innerGlow 2.5s ease-in-out infinite alternate;
+}
+
+/* ===============================
+   MOVING PARTICLES
+================================= */
+.particle-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+}
+
+.layer1 {
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.35;
+  animation: drift1 18s linear infinite;
+}
+
+.layer2 {
+  background-image: radial-gradient(#b3f7ff 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.25;
+  animation: drift2 28s linear infinite;
+}
+
+.layer3 {
+  background-image: radial-gradient(#e0fcff 1px, transparent 1px);
+  background-size: 38px 38px;
+  opacity: 0.2;
+  animation: drift3 40s linear infinite;
+}
+
+/* ===============================
+   CHAT BOX (RESPONSIVE)
+================================= */
+.chat-box {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 247, 255, 0.18);
+  border-radius: 12px;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+  box-shadow: inset 0 0 20px rgba(0, 247, 255, 0.15);
+}
+
+.chat-box p {
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.chat-box strong {
+  color: #80f4ff;
+}
+
+/* ===============================
+   CONTROLS (ANIMATED BUTTONS)
+================================= */
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.controls button {
+  flex: 1;
+  padding: 12px;
+  background: rgba(0, 247, 255, 0.08);
+  border: 1px solid rgba(0, 247, 255, 0.7);
+  color: #e6fbff;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* glow scan */
+.controls button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(0, 247, 255, 0.5),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.controls button:hover::before {
+  left: 120%;
+}
+
+.controls button:hover {
+  box-shadow: 0 0 25px rgba(0, 247, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+.controls button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(0, 247, 255, 0.8);
+}
+
+/* ===============================
+   ANIMATIONS
+================================= */
+@keyframes orbPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes innerGlow {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@keyframes drift1 {
+  from { background-position: 0 0; }
+  to { background-position: 200px 120px; }
+}
+
+@keyframes drift2 {
+  from { background-position: 0 0; }
+  to { background-position: -300px 180px; }
+}
+
+@keyframes drift3 {
+  from { background-position: 0 0; }
+  to { background-position: 150px -260px; }
+}
+
+/* ===============================
+   MOBILE ADJUSTMENTS
+================================= */
+@media (max-width: 480px) {
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls button {
+    font-size: 13px;
+  }
+}
+
+/* ===============================
+   CHAT MESSAGE ALIGNMENT
+================================= */
+.msg {
+  max-width: 75%;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: fadeIn 0.3s ease;
+  word-wrap: break-word;
+}
+
+/* USER (RIGHT SIDE) */
+.msg.user {
+  margin-left: auto;
+  background: linear-gradient(135deg, #00f7ff, #007c8a);
+  color: #001014;
+  border-bottom-right-radius: 4px;
+  text-align: right;
+}
+
+/* AI (LEFT SIDE) */
+.msg.ai {
+  margin-right: auto;
+  background: rgba(0, 247, 255, 0.12);
+  border: 1px solid rgba(0, 247, 255, 0.35);
+  color: #e6fbff;
+  border-bottom-left-radius: 4px;
+}
+
+/* subtle animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   BIGGER CHAT AREA
+================================= */
+.chat-box {
+  flex: 1.4;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ===============================
+   INPUT AREA
+================================= */
+.input-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.input-area input[type="text"] {
+  flex: 1;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 247, 255, 0.5);
+  border-radius: 12px;
+  color: #e6fbff;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.input-area input:focus {
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.8);
+}
+
+/* SEND BUTTON */
+.input-area button {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 247, 255, 0.7);
+  background: rgba(0, 247, 255, 0.15);
+  color: #e6fbff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.input-area button:hover {
+  background: rgba(0, 247, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.9);
+}
+
+/* IMAGE UPLOAD BUTTON */
+.upload-btn {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 247, 255, 0.15);
+  border: 1px solid rgba(0, 247, 255, 0.7);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.upload-btn:hover {
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.9);
+  transform: scale(1.05);
+}
+
+/* IMAGE PREVIEW */
+.image-preview {
+  max-width: 140px;
+  border-radius: 12px;
+  margin: 8px 0;
+  box-shadow: 0 0 15px rgba(0, 247, 255, 0.8);
+  animation: fadeIn 0.4s ease;
+}
+
+/* ===============================
+   APP LAYOUT
+================================= */
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ===============================
+   LEFT DASHBOARD
+================================= */
+.dashboard {
+  width: 260px;
+  background: rgba(5, 15, 25, 0.85);
+  border-right: 1px solid rgba(0, 247, 255, 0.2);
+  padding: 18px;
+  color: #d9f7ff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(10px);
+  animation: slideIn 0.6s ease;
+}
+
+.dashboard h2 {
+  text-align: center;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  color: #80f4ff;
+}
+
+.stat, .status {
+  background: rgba(0, 247, 255, 0.08);
+  border: 1px solid rgba(0, 247, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: inset 0 0 12px rgba(0, 247, 255, 0.15);
+  transition: 0.3s;
+}
+
+.stat:hover {
+  background: rgba(0, 247, 255, 0.18);
+}
+
+.stat span,
+.status span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.stat strong,
+.status strong {
+  font-size: 16px;
+  color: #e6fbff;
+}
+
+/* status glow */
+#aiStatus {
+  color: #00f7ff;
+  text-shadow: 0 0 8px #00f7ff;
+}
+
+/* ===============================
+   RESPONSIVE (MOBILE)
+================================= */
+@media (max-width: 900px) {
+  .dashboard {
+    display: none;
+  }
+
+  .app {
+    justify-content: center;
+  }
+}
+
+/* ===============================
+   ANIMATION
+================================= */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ===============================
+   APP LAYOUT
+================================= */
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #061c22, #020b10);
+}
+
+/* ===============================
+   LEFT DASHBOARD (FIXED WIDTH)
+================================= */
+.dashboard {
+  width: 260px;
+  height: 100vh;
+  background: rgba(5, 15, 25, 0.85);
+  border-right: 1px solid rgba(0, 247, 255, 0.2);
+}
+
+/* ===============================
+   CENTER STAGE (TRUE CENTER)
+================================= */
+.center-stage {
+  flex: 1;
+  display: grid;
+  place-items: center; /* 🔥 THIS CENTERS PERFECTLY */
+}
+
+/* ===============================
+   MAXIMUS CARD
+================================= */
+.maximus-card {
+  width: 360px;
+  max-width: 92vw;
+  padding: 26px 22px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #071c22, #020b10);
+  box-shadow:
+    0 0 40px rgba(0, 247, 255, 0.25),
+    inset 0 0 20px rgba(0, 247, 255, 0.08);
+  border: 1px solid rgba(0, 247, 255, 0.3);
+  text-align: center;
+}
+
+/* ===============================
+   MOBILE FIX
+================================= */
+@media (max-width: 900px) {
+  .dashboard {
+    display: none;
+  }
+}
+
+/* ===============================
+   GLOBAL RESET
+================================= */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ===============================
+   APP CONTAINER
+================================= */
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #061c22, #020b10);
+}
+
+/* ===============================
+   LEFT DASHBOARD (FIXED)
+================================= */
+.dashboard {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100vh;
+  background: rgba(5, 15, 25, 0.9);
+  border-right: 1px solid rgba(0, 247, 255, 0.25);
+  z-index: 10;
+}
+
+/* ===============================
+   TRUE CENTER STAGE
+================================= */
+.center-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 🔥 TRUE CENTER */
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* allows clicks only on card */
+}
+
+/* ===============================
+   MAXIMUS CARD
+================================= */
+.maximus-card {
+  pointer-events: auto;
+  width: 360px;
+  max-width: 92vw;
+  margin: auto;
+  padding: 26px 22px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #071c22, #020b10);
+  border: 1px solid rgba(0, 247, 255, 0.3);
+  box-shadow:
+    0 0 50px rgba(0, 247, 255, 0.35),
+    inset 0 0 20px rgba(0, 247, 255, 0.1);
+  text-align: center;
+}
+
+/* ===============================
+   MOBILE FIX
+================================= */
+@media (max-width: 900px) {
+  .dashboard {
+    display: none;
+  }
+}
+
+.maximus-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 680px;              /* 🔥 FIXED CARD HEIGHT */
+  max-height: 90vh;
+}
+
+.chat-box {
+  flex: 1;                    /* takes available space */
+  margin: 18px 0;
+  padding: 14px;
+  overflow-y: auto;           /* 🔥 SCROLL INSIDE */
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 20px rgba(0, 247, 255, 0.15);
+}
+
+/* smooth scroll + hide ugly scrollbar */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+  background: rgba(0, 247, 255, 0.5);
+  border-radius: 10px;
+}
+
+.input-area,
+.controls {
+  flex-shrink: 0;   /* 🔥 DO NOT MOVE */
+}
+
+.msg {
+  max-width: 85%;
+  word-wrap: break-word;
+}
+
+/* ===============================
+   MAXIMUS CARD (TALLER)
+================================= */
+.maximus-card {
+  height: 740px;        /* ⬆️ increased */
+  max-height: 92vh;
+}
+
+/* ===============================
+   CHAT BOX (BIGGER & CLEAN)
+================================= */
+.chat-box {
+  flex: 1;
+  margin: 20px 0;
+  padding: 18px;
+  overflow-y: auto;
+  font-size: 15px;      /* ⬆️ better readability */
+  line-height: 1.6;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 18px;
+  box-shadow: inset 0 0 22px rgba(0, 247, 255, 0.18);
+}
+
+/* messages */
+.msg {
+  margin-bottom: 12px;
+}
+
+/* user / ai bubbles */
+.msg.user span,
+.msg.ai span {
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+
+/* keep input fixed */
+.input-area,
+.controls {
+  flex-shrink: 0;
+}

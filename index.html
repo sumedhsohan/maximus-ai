@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MAXIMUS AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===============================
+       LEFT DASHBOARD
+  ================================= -->
+  <aside class="dashboard">
+    <h2 class="dash-title">SYSTEM</h2>
+
+    <div class="dash-card">
+      <span>Status</span>
+      <strong id="aiStatus">Idle</strong>
+    </div>
+
+    <div class="dash-card">
+      <span>Session Time</span>
+      <strong id="sessionTime">00:00</strong>
+    </div>
+
+    <div class="dash-card">
+      <span>Total Messages</span>
+      <strong id="msgCount">0</strong>
+    </div>
+
+    <div class="dash-card">
+      <span>Voice Commands</span>
+      <strong id="voiceCount">0</strong>
+    </div>
+
+    <div class="dash-card">
+      <span>Typed Commands</span>
+      <strong id="textCount">0</strong>
+    </div>
+
+    <div class="dash-card">
+      <span>Images Uploaded</span>
+      <strong id="imageCount">0</strong>
+    </div>
+
+    <!-- CHART PLACEHOLDER -->
+    <div class="dash-chart">
+      <span>Usage</span>
+      <div class="chart-bar">
+        <div class="bar-fill"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===============================
+       CENTER STAGE
+  ================================= -->
+  <main class="center-stage">
+
+    <!-- MAXIMUS CARD -->
+    <div class="maximus-card">
+
+      <h1 class="title">MAXIMUS</h1>
+      <p class="subtitle">Artificial Intelligence Core</p>
+
+      <!-- ORB -->
+      <div id="orb" class="orb">
+        <div class="particle-layer layer1"></div>
+        <div class="particle-layer layer2"></div>
+        <div class="particle-layer layer3"></div>
+      </div>
+
+      <!-- CHAT -->
+      <div id="chatBox" class="chat-box"></div>
+
+      <!-- INPUT -->
+      <div class="input-area">
+        <label class="upload-btn" title="Upload image">
+          📷
+          <input type="file" id="imageInput" accept="image/*" hidden />
+        </label>
+
+        <input
+          type="text"
+          id="textInput"
+          placeholder="Ask Maximus..."
+          autocomplete="off"
+          onkeydown="handleEnter(event)"
+        />
+
+        <button onclick="sendText()">SEND</button>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <button onclick="startListening()">START</button>
+        <button onclick="stopListening()">STOP</button>
+        <button onclick="stopSpeaking()">STOP VOICE</button>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- SCRIPT -->
+<script src="maximus.js"></script>
+</body>
+</html>
